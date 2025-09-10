@@ -1,0 +1,238 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 220 15% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 220 15% 10%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 15% 8%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 24 95% 53%;
+    --primary-foreground: 220 15% 8%;
+
+    --secondary: 220 15% 15%;
+    --secondary-foreground: 0 0% 85%;
+
+    --muted: 220 15% 12%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 24 95% 53%;
+    --accent-foreground: 220 15% 8%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 15%;
+    --ring: 24 95% 53%;
+
+    --radius: 0.75rem;
+
+    /* Custom portfolio design tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(24 95% 53%), hsl(35 95% 58%));
+    --gradient-bg: linear-gradient(180deg, hsl(220 15% 8%), hsl(220 15% 5%));
+    --shadow-glow: 0 0 30px hsla(24, 95%, 53%, 0.3);
+    --shadow-elegant: 0 20px 40px -10px hsla(220, 15%, 0%, 0.4);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .light {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 15%;
+
+    --primary: 24 95% 53%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 0 0% 94%;
+    --secondary-foreground: 0 0% 25%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 24 95% 53%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 88%;
+    --input: 0 0% 92%;
+    --ring: 24 95% 53%;
+
+    /* Light theme custom gradients */
+    --gradient-bg: linear-gradient(180deg, hsl(0, 0%, 98%), hsl(0, 0%, 95%));
+    --shadow-glow: 0 0 30px hsla(24, 95%, 53%, 0.2);
+    --shadow-elegant: 0 20px 40px -10px hsla(0, 0%, 0%, 0.1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    background: var(--gradient-bg);
+    min-height: 100vh;
+    overflow-x: hidden;
+    min-width: 320px; /* Ensure minimum mobile width */
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .geometric-bg {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .geometric-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      radial-gradient(circle at 20% 20%, hsla(24, 95%, 53%, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, hsla(24, 95%, 53%, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 40% 60%, hsla(24, 95%, 53%, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .geometric-shapes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .shape {
+    position: absolute;
+    opacity: 0.1;
+  }
+
+  .shape-triangle {
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-color: transparent transparent hsl(var(--accent)) transparent;
+  }
+
+  .shape-circle {
+    border-radius: 50%;
+    border: 2px solid hsl(var(--accent));
+  }
+
+  .shape-square {
+    background: linear-gradient(45deg, transparent 40%, hsl(var(--accent)) 41%, hsl(var(--accent)) 59%, transparent 60%);
+  }
+
+  .hero-title {
+    background: linear-gradient(135deg, hsl(var(--foreground)), hsl(var(--accent)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .project-card {
+    transition: var(--transition-smooth);
+    backdrop-filter: blur(10px);
+    background: hsla(var(--card), 0.8);
+  }
+
+  .project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-glow), var(--shadow-elegant);
+  }
+
+  .glow-effect {
+    position: relative;
+  }
+
+  .glow-effect::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gradient-primary);
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0;
+    transition: var(--transition-smooth);
+  }
+
+  .glow-effect:hover::after {
+    opacity: 0.2;
+    filter: blur(8px);
+    transform: scale(1.1);
+  }
+
+  /* Mobile improvements */
+  @media (max-width: 640px) {
+    .container {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    
+    .geometric-bg::before {
+      opacity: 0.3;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 8vw, 4rem);
+      line-height: 1.1;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .geometric-bg::before {
+      opacity: 0.2;
+    }
+  }
+}
